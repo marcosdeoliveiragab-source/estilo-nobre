@@ -1,0 +1,1236 @@
+/* ==========================================================================
+   1. CONFIGURAÇÕES GERAIS E CORES DO SITE (VARIÁVEIS)
+   ========================================================================== */
+:root {
+    /* Paleta de cores baseada na identidade visual da Estilo Nobre */
+    --cor-preto-fundo: #12100E;      /* Preto sofisticado do topo e rodapé */
+    --cor-creme-fundo: #F6EFE6;      /* Bege/Creme claro do fundo da página */
+    --cor-dourado: #C8A464;          /* Dourado principal dos botões e detalhes */
+    --cor-dourado-hover: #B38E4E;    /* Dourado mais escuro ao passar o mouse */
+    --cor-texto-escuro: #1E1B18;     /* Cor dos títulos no fundo claro */
+    --cor-texto-suave: #5C544D;      /* Cor dos parágrafos no fundo claro */
+    --cor-branco: #FFFFFF;
+
+    /* Fontes */
+    --fonte-titulo: 'Playfair Display', Georgia, serif;
+    --fonte-texto: 'Plus Jakarta Sans', sans-serif;
+}
+
+/* Reset básico para tirar margens padrão dos navegadores */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth; /* Faz a página rolar suavemente ao clicar nos links */
+}
+
+body {
+    font-family: var(--fonte-texto);
+    background-color: var(--cor-creme-fundo);
+    color: var(--cor-texto-escuro);
+    line-height: 1.6;
+}
+
+/* Classe padrão que centraliza o conteúdo e limita a largura em telas grandes */
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* ==========================================================================
+   2. CABEÇALHO E MENU
+   ========================================================================== */
+.cabecalho {
+    background-color: var(--cor-preto-fundo);
+    height: 85px;
+    display: flex;
+    align-items: center;
+    position: sticky; /* Mantém o menu fixo no topo ao rolar */
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid rgba(200, 164, 100, 0.15);
+}
+
+.cabecalho-conteudo {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start; /* Começa pela esquerda, igual ao texto do banner */
+    width: 100%;
+    max-width: 100%;
+    padding: 0 24px 0 clamp(24px, 5vw, 90px); /* Mesmo recuo esquerdo do texto do banner */
+}
+
+/* Logo limpa, sem fundo curvo ou círculo */
+.logo {
+    display: inline-flex;
+    align-items: center;
+}
+
+.logo img {
+    /* Aumenta bem o tamanho da logo */
+    height: 100px;
+    width: auto;
+    max-width: 240px;
+    object-fit: contain;
+    display: block;
+}
+
+/* Centraliza o menu exatamente no meio da tela */
+.menu-navegacao {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.menu-navegacao ul {
+    display: flex;
+    list-style: none;
+    gap: 36px;
+}
+
+.menu-navegacao a {
+    color: var(--cor-branco);
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 400;
+    padding-bottom: 6px;
+    transition: color 0.3s ease;
+    position: relative;
+}
+
+.menu-navegacao a:hover,
+.menu-navegacao a.ativo {
+    color: var(--cor-dourado);
+}
+
+/* Linha dourada embaixo do item ativo do menu */
+.menu-navegacao a.ativo::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: var(--cor-dourado);
+}
+
+.acoes-cabecalho {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.btn-icone {
+    background: none;
+    border: none;
+    color: var(--cor-branco);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    transition: color 0.3s ease;
+}
+
+.btn-icone:hover {
+    color: var(--cor-dourado);
+}
+
+.divisor-vertical {
+    width: 1px;
+    height: 20px;
+    background-color: rgba(255, 255, 255, 0.25);
+}
+
+/* ==========================================================================
+   3. BANNER PRINCIPAL (HERO) - VERSÃO RESPONSIVA SEM CORTAR A FACHADA
+   ========================================================================== */
+.hero-banner {
+    position: relative;
+    width: 100%;
+
+    /* Ocupa a altura da tela menos os 85px do cabeçalho */
+    min-height: calc(100vh - 85px);
+
+    display: flex;
+    align-items: center;
+    background-color: #1c1917;
+    background-image: url('img/banner-principal.jpg');
+    background-size: cover;
+    background-position: top center;
+    background-repeat: no-repeat;
+}
+
+/* Degradê escuro do lado esquerdo para garantir que o texto branco fique legível */
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(18, 16, 14, 0.88) 0%,
+        rgba(18, 16, 14, 0.65) 48%,
+        rgba(18, 16, 14, 0.15) 100%
+    );
+}
+
+.hero-conteudo {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 100%; /* Permite encostar mais na esquerda em telas largas */
+    padding: 80px 24px 80px clamp(24px, 5vw, 90px);
+}
+
+.hero-texto {
+    max-width: 560px;
+    color: var(--cor-branco);
+}
+
+.subtitulo-dourado {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--cor-dourado);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+}
+
+.linha-dourada {
+    display: inline-block;
+    width: 60px;
+    height: 1px;
+    background-color: var(--cor-dourado);
+    opacity: 0.7;
+}
+
+.hero-texto h1 {
+    font-family: var(--fonte-titulo);
+    font-size: 3.6rem;
+    font-weight: 500;
+    line-height: 1.12;
+    margin-bottom: 20px;
+}
+
+.hero-texto p {
+    font-size: 1.08rem;
+    color: rgba(255, 255, 255, 0.88);
+    margin-bottom: 34px;
+    max-width: 440px;
+}
+
+/* Botão dourado padrão usado no banner e na seção Sobre */
+.btn-dourado {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background-color: var(--cor-dourado);
+    color: var(--cor-preto-fundo);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    padding: 14px 28px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.btn-dourado:hover {
+    background-color: var(--cor-dourado-hover);
+    transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   BOTÃO FLUTUANTE DO WHATSAPP (DOURADO)
+   ========================================================================== */
+.whatsapp-flutuante {
+    position: fixed;
+    right: 28px;
+    bottom: 28px;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background-color: var(--cor-dourado);
+    color: var(--cor-preto-fundo);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+    z-index: 99;
+    transition: transform 0.25s ease, background-color 0.25s ease;
+}
+
+.whatsapp-flutuante svg {
+    width: 32px;
+    height: 32px;
+    display: block;
+}
+
+.whatsapp-flutuante:hover {
+    background-color: var(--cor-dourado-hover);
+    transform: translateY(-3px) scale(1.04);
+}
+
+@media (max-width: 900px) {
+    .whatsapp-flutuante {
+        right: 18px;
+        bottom: 18px;
+        width: 54px;
+        height: 54px;
+    }
+
+    .whatsapp-flutuante svg {
+        width: 28px;
+        height: 28px;
+    }
+}
+
+/* ==========================================================================
+   4. CATEGORIAS ESTILO EDITORIAL (VITRINE DE MODA) E DIFERENCIAIS
+   ========================================================================== */
+.secao-categorias {
+    padding: 64px 0 40px;
+}
+
+/* Cabeçalho centralizado limpo, estilo vitrine de roupas */
+.cabecalho-categoria-editorial {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.cabecalho-categoria-editorial h2 {
+    font-family: var(--fonte-texto);
+    font-size: 1.35rem;
+    font-weight: 600;
+    letter-spacing: 2.2px;
+    text-transform: uppercase;
+    color: var(--cor-texto-escuro);
+    margin-bottom: 6px;
+}
+
+.cabecalho-categoria-editorial p {
+    font-size: 0.92rem;
+    color: var(--cor-texto-suave);
+}
+
+/* 3 colunas amplas com respiro elegante entre as fotos */
+.grade-editorial {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+/* Card vertical alto, valorizando a roupa e a pose */
+.card-editorial {
+    position: relative;
+    height: 520px; /* Aumente ou diminua aqui para ajustar a altura dos cards */
+    border-radius: 6px;
+    overflow: hidden;
+    text-decoration: none;
+    color: var(--cor-branco);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    background-color: #26221f;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+}
+
+.foto-editorial {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* 'center 18%' evita cortar o topo da cabeça/cabelo e mantém a roupa em destaque */
+    object-position: center 18%;
+    transition: transform 0.55s ease;
+}
+
+.card-editorial:hover .foto-editorial {
+    transform: scale(1.04);
+}
+
+/* Degradê suave na parte inferior para o nome da categoria ficar nítido */
+.sombra-editorial {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        180deg,
+        rgba(18, 16, 14, 0.0) 45%,
+        rgba(18, 16, 14, 0.78) 100%
+    );
+}
+
+.legenda-editorial {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 0 20px 28px;
+}
+
+.legenda-titulo {
+    display: block;
+    font-family: var(--fonte-titulo);
+    font-size: 2.3rem;
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -0.5px;
+    color: var(--cor-branco);
+    text-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+    margin-bottom: 6px;
+}
+
+.legenda-subtitulo {
+    display: block;
+    font-size: 0.84rem;
+    color: rgba(255, 255, 255, 0.88);
+    letter-spacing: 0.3px;
+}
+
+/* BARRA DE 4 DIFERENCIAIS */
+.barra-diferenciais {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    margin-top: 56px;
+    padding: 24px 0;
+}
+
+.item-diferencial {
+    text-align: center;
+    padding: 12px 20px;
+    border-right: 1px solid rgba(200, 164, 100, 0.4);
+}
+
+.item-diferencial:last-child {
+    border-right: none;
+}
+
+.item-diferencial svg {
+    width: 34px;
+    height: 34px;
+    color: var(--cor-dourado);
+    stroke-width: 1.5;
+    margin-bottom: 12px;
+}
+
+.item-diferencial p {
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: var(--cor-texto-escuro);
+    line-height: 1.35;
+}
+
+/* ==========================================================================
+   4.6 VITRINE DE PRODUTO SEM FUNDO (PNG GRANDE CENTRALIZADO)
+   ========================================================================== */
+.secao-produto-flutuante {
+    padding: 80px 0 64px;
+    text-align: center;
+}
+
+.cabecalho-produto-flutuante {
+    max-width: 640px;
+    margin: 0 auto 36px;
+}
+
+.cabecalho-produto-flutuante h2 {
+    font-family: var(--fonte-titulo);
+    font-size: clamp(2.1rem, 3.2vw, 2.9rem);
+    font-weight: 500;
+    color: var(--cor-texto-escuro);
+    line-height: 1.15;
+    margin-bottom: 14px;
+}
+
+.cabecalho-produto-flutuante p {
+    font-size: 1rem;
+    color: var(--cor-texto-suave);
+    line-height: 1.65;
+}
+
+/* Palco onde a imagem PNG sem fundo fica bem grande e sem bordas */
+.palco-produto-png {
+    max-width: 920px; /* Deixa a imagem bem grande no centro */
+    margin: 0 auto 32px;
+    padding: 10px;
+}
+
+.palco-produto-png img {
+    width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+    /* Sombra realista seguindo o formato exato das gravatas sem fundo */
+    filter: drop-shadow(0 24px 32px rgba(30, 27, 24, 0.22));
+    transition: transform 0.5s ease;
+}
+
+.palco-produto-png:hover img {
+    transform: translateY(-6px) scale(1.02);
+}
+
+.acao-produto-flutuante {
+    margin-top: 8px;
+}
+
+.bloco-acessorio-item + .bloco-acessorio-item {
+    margin-top: 64px;
+    padding-top: 56px;
+    border-top: 1px solid rgba(200, 164, 100, 0.25);
+}
+
+/* ==========================================================================
+   4.7 SEÇÃO PRINCIPAL: TERNOS E VESTIDOS (COMPRA E ALUGUEL)
+   ========================================================================== */
+.secao-trajes-principais {
+    padding: 56px 0 64px;
+    border-top: 1px solid rgba(200, 164, 100, 0.25);
+}
+
+.cabecalho-trajes-geral {
+    max-width: 680px;
+    margin: 0 auto 36px;
+    text-align: center;
+}
+
+.cabecalho-trajes-geral h2 {
+    font-family: var(--fonte-titulo);
+    font-size: clamp(2rem, 3.1vw, 2.75rem);
+    font-weight: 500;
+    color: var(--cor-texto-escuro);
+    line-height: 1.15;
+    margin-bottom: 12px;
+}
+
+.cabecalho-trajes-geral p {
+    font-size: 0.98rem;
+    color: var(--cor-texto-suave);
+    line-height: 1.6;
+    margin: 0;
+}
+
+.grade-trajes-dupla {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px;
+}
+
+.card-traje-editorial {
+    background-color: #ffffff;
+    border: 1px solid rgba(30, 27, 24, 0.08);
+    border-radius: 18px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 14px 32px rgba(24, 21, 18, 0.06);
+}
+
+.card-traje-midia {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background-color: #161412;
+}
+
+.card-traje-midia img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+.card-traje-editorial:hover .card-traje-midia img {
+    transform: scale(1.03);
+}
+
+.selo-modalidade {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    background-color: rgba(18, 16, 14, 0.86);
+    color: #e6c37a;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(230, 195, 122, 0.35);
+}
+
+.card-traje-corpo {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.tag-categoria-traje {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    color: var(--cor-dourado-hover, #9e7832);
+    margin-bottom: 8px;
+}
+
+.card-traje-corpo h3 {
+    font-family: var(--fonte-titulo);
+    font-size: clamp(1.45rem, 2.2vw, 1.85rem);
+    font-weight: 500;
+    color: var(--cor-texto-escuro);
+    line-height: 1.2;
+    margin-bottom: 10px;
+}
+
+.card-traje-corpo p {
+    font-size: 0.94rem;
+    color: var(--cor-texto-suave);
+    line-height: 1.6;
+    margin-bottom: 20px;
+    flex: 1;
+}
+
+.botoes-traje-acao {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+}
+
+.btn-contorno-escuro {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 18px;
+    border-radius: 8px;
+    border: 1px solid rgba(24, 21, 18, 0.28);
+    color: var(--cor-texto-escuro);
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.btn-contorno-escuro:hover {
+    background-color: rgba(24, 21, 18, 0.05);
+    border-color: rgba(24, 21, 18, 0.55);
+}
+
+@media (max-width: 860px) {
+    .grade-trajes-dupla {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .card-traje-corpo {
+        padding: 20px;
+    }
+
+    .botoes-traje-acao .btn-dourado,
+    .botoes-traje-acao .btn-contorno-escuro {
+        width: 100%;
+    }
+}
+
+/* ==========================================================================
+   5. SEÇÃO SOBRE A LOJA
+   ========================================================================== */
+.secao-sobre {
+    padding: 60px 0 90px;
+}
+
+.sobre-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+    gap: 60px;
+}
+
+/* Efeito arredondado com borda dourada igual ao layout */
+.sobre-imagem-wrapper {
+    position: relative;
+    border-radius: 24px 220px 220px 24px;
+    overflow: hidden;
+    border-right: 10px solid var(--cor-dourado);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+    background-color: #e7dec8;
+    min-height: 360px;
+}
+
+.sobre-imagem-wrapper img {
+    width: 100%;
+    height: 100%;
+    max-height: 430px;
+    object-fit: cover;
+    display: block;
+}
+
+.subtitulo-escuro {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 1.8px;
+    color: var(--cor-texto-escuro);
+    margin-bottom: 14px;
+}
+
+.linha-dourada-curta {
+    display: inline-block;
+    width: 32px;
+    height: 2px;
+    background-color: var(--cor-dourado);
+}
+
+.sobre-texto h2 {
+    font-family: var(--fonte-titulo);
+    font-size: 2.6rem;
+    font-weight: 600;
+    line-height: 1.18;
+    margin-bottom: 20px;
+    color: var(--cor-texto-escuro);
+}
+
+.sobre-texto p {
+    color: var(--cor-texto-suave);
+    font-size: 1rem;
+    margin-bottom: 32px;
+}
+
+/* ==========================================================================
+   6. RODAPÉ
+   ========================================================================== */
+.rodape {
+    background: linear-gradient(115deg, #12100E 65%, #0D1B3E 100%);
+    color: var(--cor-branco);
+    padding: 64px 0;
+}
+
+.rodape-conteudo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 32px;
+}
+
+.rodape-frase h2 {
+    font-family: var(--fonte-titulo);
+    font-size: 2.3rem;
+    font-weight: 500;
+    margin-bottom: 6px;
+}
+
+.rodape-subfrase {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.rodape-subfrase p {
+    font-family: var(--fonte-titulo);
+    font-style: italic;
+    font-size: 1.25rem;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.linha-rodape {
+    display: inline-block;
+    width: 180px;
+    height: 1px;
+    background-color: rgba(200, 164, 100, 0.45);
+}
+
+.btn-whatsapp {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 30px;
+    border: 1.5px solid var(--cor-dourado);
+    border-radius: 50px;
+    color: var(--cor-dourado);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 1rem;
+    background-color: rgba(18, 16, 14, 0.6);
+    transition: all 0.3s ease;
+}
+
+.btn-whatsapp:hover {
+    background-color: var(--cor-dourado);
+    color: var(--cor-preto-fundo);
+}
+
+/* ==========================================================================
+   4.5 SLIDER FULL-WIDTH DE ACESSÓRIOS (IMAGEM CHEIA + TEXTO À DIREITA)
+   ========================================================================== */
+.secao-slider-acessorios {
+    position: relative;
+    width: 100%;
+    background-color: var(--cor-preto-fundo);
+    overflow: hidden;
+    margin: 36px 0 16px;
+}
+
+.slider-container {
+    position: relative;
+    width: 100%;
+    min-height: 300px; /* Altura fixa e garantida no computador */
+}
+
+.slide-item {
+    display: none;
+    position: relative;
+    width: 100%;
+    min-height: 300px; /* Mesma altura do container */
+    align-items: center;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    animation: fadeSlide 0.65s ease;
+}
+
+.slide-item.ativo {
+    display: flex;
+}
+
+@keyframes fadeSlide {
+    from { opacity: 0.35; }
+    to { opacity: 1; }
+}
+
+/* Degradê escuro concentrado na direita para o texto ter excelente leitura */
+.slide-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        270deg,
+        rgba(18, 16, 14, 0.90) 0%,
+        rgba(18, 16, 14, 0.72) 45%,
+        rgba(18, 16, 14, 0.25) 100%
+    );
+    z-index: 1;
+}
+
+/* Alinha o bloco de texto no lado direito da tela */
+.slide-conteudo-wrapper {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 100%;
+    display: flex;
+    justify-content: flex-end;
+    padding: 96px clamp(28px, 6vw, 100px);
+}
+
+.slide-texto-direita {
+    max-width: 520px;
+    color: var(--cor-branco);
+    text-align: left;
+}
+
+.slide-texto-direita h2 {
+    font-family: var(--fonte-titulo);
+    font-size: clamp(2.1rem, 3.2vw, 3rem);
+    font-weight: 500;
+    line-height: 1.15;
+    margin-bottom: 18px;
+}
+
+.slide-texto-direita p {
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.88);
+    line-height: 1.65;
+    margin-bottom: 30px;
+}
+
+/* Setas laterais */
+.slider-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 5;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: rgba(18, 16, 14, 0.7);
+    border: 1px solid rgba(200, 164, 100, 0.45);
+    color: var(--cor-branco);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.25s ease;
+}
+
+.slider-btn:hover {
+    background-color: var(--cor-dourado);
+    color: var(--cor-preto-fundo);
+}
+
+.slider-btn.prev { left: 18px; }
+.slider-btn.next { right: 18px; }
+
+/* Bolinhas indicadoras */
+.slider-dots {
+    position: absolute;
+    bottom: 22px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 5;
+    display: flex;
+    gap: 10px;
+}
+
+.dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.35);
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.dot.ativo {
+    background: var(--cor-dourado);
+    width: 26px;
+    border-radius: 10px;
+}
+
+/* ==========================================================================
+   4.7 TERNOS E VESTIDOS (TEXTO PRÓXIMO + LADO A LADO INCLUSIVE NO CELULAR)
+   ========================================================================== */
+.secao-trajes-lado {
+    background-color: #EED8BE;
+    padding: 0;
+    overflow: hidden;
+}
+
+.secao-trajes-lado .container {
+    max-width: 1380px;
+}
+
+.grade-traje-lado {
+    display: grid;
+    grid-template-columns: auto minmax(0, 500px);
+    justify-content: center;
+    align-items: end;
+    gap: 32px;
+    min-height: 86vh;
+    padding: 40px 0 0;
+}
+
+.grade-traje-lado + .grade-traje-lado {
+    border-top: 1px solid rgba(30, 27, 24, 0.14);
+}
+
+.coluna-imagem-traje {
+    width: 100%;
+    height: 100%;
+    min-height: 600px;
+    max-height: 760px;
+    display: flex;
+    justify-content: flex-start;
+    align-items: flex-end;
+    margin-left: -24px;
+}
+
+.coluna-imagem-traje img {
+    width: auto;
+    max-width: 100%;
+    height: 100%;
+    max-height: 760px;
+    object-fit: contain;
+    object-position: left bottom;
+    display: block;
+    filter: drop-shadow(0 18px 28px rgba(24, 21, 18, 0.18));
+}
+
+.coluna-texto-traje {
+    text-align: left;
+    max-width: 500px;
+    align-self: center;
+    padding: 36px 0 64px;
+}
+
+.coluna-texto-traje h2 {
+    font-family: var(--fonte-titulo);
+    font-size: clamp(2.4rem, 4vw, 3.35rem);
+    font-weight: 500;
+    color: var(--cor-texto-escuro);
+    line-height: 1.1;
+    margin-bottom: 16px;
+}
+
+.coluna-texto-traje p {
+    font-size: 1.04rem;
+    color: var(--cor-texto-suave);
+    line-height: 1.68;
+    margin-bottom: 26px;
+}
+
+.acao-traje-unica {
+    display: flex;
+    justify-content: flex-start;
+}
+
+/* Mantém personagem à esquerda e texto à direita mesmo no celular */
+@media (max-width: 900px) {
+    .secao-trajes-lado .container {
+        max-width: 100%;
+        padding: 0 14px;
+    }
+
+    .grade-traje-lado {
+        grid-template-columns: 42% 58%;
+        justify-content: stretch;
+        align-items: end;
+        gap: 14px;
+        min-height: 360px;
+        padding: 24px 0 0;
+    }
+
+    .coluna-imagem-traje {
+        margin-left: -10px;
+        min-height: 280px;
+        max-height: 360px;
+    }
+
+    .coluna-imagem-traje img {
+        max-height: 360px;
+        object-position: left bottom;
+    }
+
+    .coluna-texto-traje {
+        max-width: 100%;
+        align-self: center;
+        text-align: left;
+        padding: 16px 0 24px;
+    }
+
+    .subtitulo-dourado {
+        font-size: 0.62rem;
+        letter-spacing: 1.2px;
+        margin-bottom: 8px;
+    }
+
+    .coluna-texto-traje h2 {
+        font-size: clamp(1.3rem, 4.8vw, 1.85rem);
+        line-height: 1.12;
+        margin-bottom: 8px;
+    }
+
+    .coluna-texto-traje p {
+        font-size: 0.78rem;
+        line-height: 1.42;
+        margin-bottom: 14px;
+    }
+
+    .btn-dourado {
+        padding: 9px 12px;
+        font-size: 0.76rem;
+        gap: 6px;
+    }
+}
+
+/* ==========================================================================
+   4.8 VITRINE EXTRA DE MODELOS (4 COLUNAS COM DESCRIÇÃO)
+   ========================================================================== */
+.secao-vitrine-extra {
+    padding: 64px 0 30px;
+}
+
+.grade-modelos-extra {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+}
+
+.card-modelo-item {
+    background-color: var(--cor-branco);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease;
+}
+
+.card-modelo-item:hover {
+    transform: translateY(-5px);
+}
+
+.modelo-img-box {
+    position: relative;
+    height: 330px;
+    background-color: #e8dfd3;
+    overflow: hidden;
+}
+
+.modelo-img-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+}
+
+.etiqueta-peca {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background-color: var(--cor-preto-fundo);
+    color: var(--cor-dourado);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 4px;
+}
+
+.modelo-detalhes {
+    padding: 18px;
+}
+
+.modelo-detalhes h4 {
+    font-family: var(--fonte-titulo);
+    font-size: 1.25rem;
+    color: var(--cor-texto-escuro);
+    margin-bottom: 6px;
+}
+
+.modelo-detalhes p {
+    font-size: 0.86rem;
+    color: var(--cor-texto-suave);
+    line-height: 1.45;
+}
+
+/* ==========================================================================
+   7. RESPONSIVIDADE (ADAPTAÇÃO PARA CELULAR E TABLET)
+   ========================================================================== */
+@media (max-width: 900px) {
+    .menu-navegacao {
+        display: none; /* Esconde o menu tradicional em telas pequenas */
+    }
+
+    /* AJUSTE DO BANNER EM TELAS MENORES (TABLET E CELULAR) */
+    .hero-banner {
+        min-height: clamp(380px, 56vw, 560px);
+        background-position: top center;
+    }
+
+    .hero-conteudo {
+        padding: 48px 24px;
+    }
+
+    .hero-texto h1 {
+        font-size: 2.2rem;
+    }
+
+    /* As 3 categorias lado a lado, mais estreitas, mantendo formato vertical */
+    .grade-editorial {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+    }
+
+    .card-editorial {
+        height: 210px;
+        border-radius: 4px;
+    }
+
+    .foto-editorial {
+        object-position: center top;
+    }
+
+    .legenda-editorial {
+        padding: 0 6px 12px;
+    }
+
+    .legenda-titulo {
+        font-size: 0.92rem;
+        letter-spacing: 0;
+        line-height: 1.1;
+        margin-bottom: 0;
+    }
+
+    .legenda-subtitulo {
+        display: none;
+    }
+
+    .barra-diferenciais {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 6px;
+        margin-top: 28px;
+        padding: 12px 0;
+    }
+
+    .item-diferencial {
+        border-right: 1px solid rgba(200, 164, 100, 0.35);
+        padding: 6px 4px;
+    }
+
+    .item-diferencial:last-child {
+        border-right: none;
+    }
+
+    .item-diferencial svg {
+        width: 22px;
+        height: 22px;
+        margin-bottom: 6px;
+    }
+
+    .item-diferencial p {
+        font-size: 0.68rem;
+        line-height: 1.25;
+    }
+
+    .sobre-grid {
+        grid-template-columns: 1fr;
+        gap: 36px;
+    }
+
+    .sobre-imagem-wrapper {
+        border-radius: 20px;
+        border-right: none;
+        border-bottom: 8px solid var(--cor-dourado);
+    }
+
+    .rodape-conteudo {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .linha-rodape {
+        display: none;
+    }
+
+    .slider-container,
+    .slide-item {
+        min-height: 420px;
+    }
+
+    .slide-overlay {
+        background: linear-gradient(
+            180deg,
+            rgba(18, 16, 14, 0.45) 0%,
+            rgba(18, 16, 14, 0.88) 100%
+        );
+    }
+
+    .slide-conteudo-wrapper {
+        justify-content: center;
+        padding: 48px 24px 64px;
+    }
+
+    .slide-texto-direita {
+        text-align: center;
+        max-width: 100%;
+    }
+}
