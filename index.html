@@ -84,29 +84,25 @@
         </svg>
     </a>
 
-    <!-- =================================================================
+<!-- =================================================================
          3. SEÇÃO DE CATEGORIAS (OS 3 CARDS) + DIFERENCIAIS
          ================================================================= -->
-    <section id="categorias" class="secao-categorias">
+    <section id="categorias" class="secao-categorias" aria-labelledby="titulo-categorias">
         <div class="container">
-            
-            <!-- GRADE COM OS 3 CARDS -->
-            <!-- TÍTULO DA SEÇÃO (IGUAL AO LAYOUT DE REFERÊNCIA) -->
-            
-            <!-- TÍTULO CENTRALIZADO NO ESTILO EDITORIAL DE LOJA DE ROUPAS -->
-            <div class="cabecalho-categoria-editorial">
-                <h2>COMPRE POR CATEGORIA</h2>
+
+            <!-- CABEÇALHO CENTRALIZADO NO ESTILO EDITORIAL -->
+            <header class="cabecalho-categoria-editorial">
+                <h2 id="titulo-categorias">COMPRE POR CATEGORIA</h2>
                 <p>Ternos, vestidos de festa e moda evangélica com elegância e procedência.</p>
-            </div>
+            </header>
 
             <!-- GRADE DE 3 CARDS VERTICAIS NO ESTILO EDITORIAL -->
             <div class="grade-editorial">
 
                 <!-- CATEGORIA 1: TERNOS -->
-                <a href="#contato" class="card-editorial">
-                    <!-- TROQUE A FOTO AQUI: 'img/card-ternos.jpg' -->
-                    <img src="img/card-ternos.jpg" alt="Aluguel de Ternos Estilo Nobre" class="foto-editorial">
-                    <div class="sombra-editorial"></div>
+                <a href="#trajes" class="card-editorial" aria-label="Ver Ternos — Aluguel sob medida para grandes ocasiões">
+                    <img src="img/card-ternos.jpg" alt="Modelo masculino com terno social preto e gravata na Estilo Nobre" class="foto-editorial" loading="lazy">
+                    <div class="sombra-editorial" aria-hidden="true"></div>
 
                     <div class="legenda-editorial">
                         <span class="legenda-titulo">Ternos</span>
@@ -115,10 +111,9 @@
                 </a>
 
                 <!-- CATEGORIA 2: VESTIDOS -->
-                <a href="#contato" class="card-editorial">
-                    <!-- TROQUE A FOTO AQUI: 'img/card-vestidos.jpg' -->
-                    <img src="img/card-vestidos.jpg" alt="Aluguel de Vestidos Estilo Nobre" class="foto-editorial">
-                    <div class="sombra-editorial"></div>
+                <a href="#trajes" class="card-editorial" aria-label="Ver Vestidos — Sofisticação e brilho para festas e eventos">
+                    <img src="img/card-vestidos.jpg" alt="Modelo feminina com vestido de festa verde na Estilo Nobre" class="foto-editorial" loading="lazy">
+                    <div class="sombra-editorial" aria-hidden="true"></div>
 
                     <div class="legenda-editorial">
                         <span class="legenda-titulo">Vestidos</span>
@@ -127,10 +122,9 @@
                 </a>
 
                 <!-- CATEGORIA 3: MODA EVANGÉLICA -->
-                <a href="#contato" class="card-editorial">
-                    <!-- TROQUE A FOTO AQUI: 'img/card-evangelica.jpg' -->
-                    <img src="img/card-evangelica.jpg" alt="Moda Evangélica Estilo Nobre" class="foto-editorial">
-                    <div class="sombra-editorial"></div>
+                <a href="#trajes" class="card-editorial" aria-label="Ver Moda Evangélica — Elegância, modéstia e caimento impecável">
+                    <img src="img/card-evangelica.jpg" alt="Modelo feminina com vestido azul-marinho de moda evangélica na Estilo Nobre" class="foto-editorial" loading="lazy">
+                    <div class="sombra-editorial" aria-hidden="true"></div>
 
                     <div class="legenda-editorial">
                         <span class="legenda-titulo">Moda Evangélica</span>
@@ -141,24 +135,24 @@
             </div>
 
             <!-- BARRA DE DIFERENCIAIS (4 ÍCONES ABAIXO DOS CARDS) -->
-            <div class="barra-diferenciais">
+            <div class="barra-diferenciais" aria-label="Diferenciais da Estilo Nobre">
                 <div class="item-diferencial">
-                    <i data-lucide="gem"></i>
+                    <i data-lucide="gem" aria-hidden="true"></i>
                     <p>Qualidade<br>em cada detalhe</p>
                 </div>
 
                 <div class="item-diferencial">
-                    <i data-lucide="headphones"></i>
+                    <i data-lucide="headphones" aria-hidden="true"></i>
                     <p>Atendimento<br>personalizado</p>
                 </div>
 
                 <div class="item-diferencial">
-                    <i data-lucide="layers"></i>
+                    <i data-lucide="layers" aria-hidden="true"></i>
                     <p>Variedade em<br>modelos</p>
                 </div>
 
                 <div class="item-diferencial">
-                    <i data-lucide="shield-check"></i>
+                    <i data-lucide="shield-check" aria-hidden="true"></i>
                     <p>Confiança e<br>tradição</p>
                 </div>
             </div>
@@ -364,60 +358,177 @@
 <!-- =================================================================
          3.7 TERNOS E VESTIDOS (LADO A LADO — COMPRA E ALUGUEL)
          ================================================================= -->
-    <section id="ternos-e-vestidos" class="secao-trajes-lado">
-        <div class="container">
+    <section class="secao-trajes-lado" id="trajes">
 
-            <!-- BLOCO TERNOS -->
-            <div class="grade-traje-lado">
-                <div class="coluna-imagem-traje">
-                    <img src="img/terno-corpo-inteiro.png" alt="Homem de corpo inteiro usando terno elegante e ajustando o relógio">
-                </div>
+        <!-- BLOCO 1: TERNOS (FUNDO BEGE #EED8BE) -->
+        <div class="bloco-traje-masculino">
+            <div class="container">
+                <div class="grade-traje-lado">
+                    <div class="coluna-imagem-traje">
+                        <img src="img/terno-corpo-inteiro.png" alt="Terno Estilo Nobre para alugar ou comprar">
+                    </div>
+                    <div class="coluna-texto-traje">
+                        <span class="subtitulo-flanqueado">ALFAIATARIA MASCULINA</span>
+                        <h2>Ternos para alugar ou <span class="destaque-italico-dourado">comprar</span></h2>
+                        <p>Peças com corte alinhado e bom caimento para casamentos, formaturas e eventos especiais. Disponíveis tanto para locação quanto para compra, com atendimento direto para você escolher o modelo ideal.</p>
+                        
+                        <div class="acao-traje-unica">
+                            <a href="https://wa.me/SEUNUMERO" class="btn-dourado-metalico" target="_blank">
+                                <span>Falar no WhatsApp</span>
+                                <i data-lucide="message-circle" aria-hidden="true"></i>
+                                <span aria-hidden="true">&rsaquo;</span>
+                            </a>
+                        </div>
 
-                <div class="coluna-texto-traje">
-                    <span class="subtitulo-dourado">ALFAIATARIA MASCULINA</span>
-                    <h2>Ternos para alugar ou comprar</h2>
-                    <p>
-                        Peças com corte alinhado e bom caimento para casamentos, formaturas e eventos especiais. Disponíveis tanto para locação quanto para compra, com atendimento direto para você escolher o modelo ideal.
-                    </p>
+                        <!-- 3 DIFERENCIAIS EM LINHA ABAIXO DO BOTÃO -->
+                        <div class="diferenciais-traje">
+                            <div class="item-dif-traje">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M12 6a2 2 0 1 0-2-2" />
+                                    <path d="M12 6v2l8.5 5.4A1.5 1.5 0 0 1 19.7 16H4.3a1.5 1.5 0 0 1-.8-2.6L12 8" />
+                                </svg>
+                                <strong>Moda Elegante</strong>
+                                <span>para todas as ocasiões</span>
+                            </div>
 
-                    <div class="acao-traje-unica">
-                        <a href="https://wa.me/5514991145759?text=Olá!%20Gostaria%20de%20conhecer%20as%20opções%20de%20ternos%20para%20aluguel%20ou%20compra%20na%20Estilo%20Nobre."
-                           target="_blank"
-                           rel="noopener noreferrer"
-                           class="btn-dourado">
-                            Falar no WhatsApp
-                            <i data-lucide="chevron-right"></i>
-                        </a>
+                            <div class="item-dif-traje">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                                    <path d="m9 12 2 2 4-4" />
+                                </svg>
+                                <strong>Qualidade</strong>
+                                <span>em cada detalhe</span>
+                            </div>
+
+                            <div class="item-dif-traje">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="m11 17 2 2a1 1 0 1 0 3-3" />
+                                    <path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4" />
+                                    <path d="m21 3 1 11h-2" />
+                                    <path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3" />
+                                    <path d="M3 4h8" />
+                                </svg>
+                                <strong>Atendimento</strong>
+                                <span>personalizado</span>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
-
-            <!-- BLOCO VESTIDOS -->
-            <div class="grade-traje-lado">
-                <div class="coluna-imagem-traje">
-                    <img src="img/vestido-destaque.png" alt="Vestido elegante Estilo Nobre para aluguel ou compra">
-                </div>
-
-                <div class="coluna-texto-traje">
-                    <span class="subtitulo-dourado">MODA FEMININA &amp; CERIMÔNIAS</span>
-                    <h2>Vestidos para alugar ou comprar</h2>
-                    <p>
-                        Modelagens elegantes e versáteis para festas, cerimônias e ocasiões especiais. Você pode escolher entre alugar para o seu evento ou comprar para ter no guarda-roupa.
-                    </p>
-
-                    <div class="acao-traje-unica">
-                        <a href="https://wa.me/5514991145759?text=Olá!%20Gostaria%20de%20conhecer%20as%20opções%20de%20vestidos%20para%20aluguel%20ou%20compra%20na%20Estilo%20Nobre."
-                           target="_blank"
-                           rel="noopener noreferrer"
-                           class="btn-dourado">
-                            Falar no WhatsApp
-                            <i data-lucide="chevron-right"></i>
-                        </a>
-                    </div>
-                </div>
-            </div>
-
         </div>
+
+        <!-- BLOCO 2: VESTIDOS -->
+        <div class="bloco-traje-feminino">
+            <div class="container">
+                <div class="grade-traje-lado">
+                    <div class="coluna-imagem-traje">
+                        <img src="img/vestido-destaque.png" alt="Vestidos para alugar ou comprar na Estilo Nobre">
+                    </div>
+                    <div class="coluna-texto-traje">
+                        <span class="subtitulo-flanqueado">MODA FEMININA &amp; CERIMÔNIAS</span>
+                        <h2>Vestidos para alugar ou <span class="destaque-italico-dourado">comprar</span></h2>
+                        <p>Modelagens elegantes e versáteis para festas, cerimônias e ocasiões especiais. Você pode escolher entre alugar para o seu evento ou comprar para ter no guarda-roupa.</p>
+
+                        <div class="acao-traje-unica">
+                            <a href="https://wa.me/SEUNUMERO" class="btn-dourado-metalico" target="_blank" rel="noopener noreferrer">
+                                <span>Falar no WhatsApp</span>
+                                <i data-lucide="message-circle" aria-hidden="true"></i>
+                                <span aria-hidden="true">&rsaquo;</span>
+                            </a>
+                        </div>
+
+                        <!-- 3 DIFERENCIAIS EM LINHA ABAIXO DO BOTÃO -->
+                        <div class="diferenciais-traje">
+                            <div class="item-dif-traje">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M6 3h12l4 6-10 12L2 9Z" />
+                                    <path d="M11 3 8 9l4 12 4-12-3-6" />
+                                    <path d="M2 9h20" />
+                                </svg>
+                                <strong>Elegância</strong>
+                                <span>em cada detalhe</span>
+                            </div>
+
+                            <div class="item-dif-traje">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                                    <path d="m9 12 2 2 4-4" />
+                                </svg>
+                                <strong>Modelagem</strong>
+                                <span>sofisticada</span>
+                            </div>
+
+                            <div class="item-dif-traje">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="m11 17 2 2a1 1 0 1 0 3-3" />
+                                    <path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4" />
+                                    <path d="m21 3 1 11h-2" />
+                                    <path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3" />
+                                    <path d="M3 4h8" />
+                                </svg>
+                                <strong>Atendimento</strong>
+                                <span>personalizado</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- BLOCO 3: SAPATOS MASCULINOS (FULL-WIDTH EDITORIAL) -->
+        <div class="bloco-sapatos-full" id="sapatos">
+            <div class="sapatos-overlay"></div>
+
+            <div class="container sapatos-conteudo">
+                <div class="sapatos-grade">
+                    <div class="sapatos-espaco-modelo" aria-hidden="true"></div>
+
+                    <div class="coluna-texto-traje sapatos-texto">
+                        <span class="subtitulo-flanqueado">SAPATOS MASCULINOS</span>
+                        <h2>Estilo e sofisticação em <span class="destaque-italico-dourado">cada passo</span></h2>
+                        <p>Sapatos sociais de alta qualidade, com design clássico e acabamento impecável. Ideais para casamentos, formaturas, trabalho e grandes celebrações.</p>
+
+                        <div class="acao-traje-unica">
+                            <a href="#modelos" class="btn-dourado-metalico">
+                                <span>Conheça Nossa Coleção</span>
+                                <span aria-hidden="true">&rsaquo;</span>
+                            </a>
+                        </div>
+
+                        <!-- 3 DIFERENCIAIS EM LINHA ABAIXO DO BOTÃO -->
+                        <div class="diferenciais-traje">
+                            <div class="item-dif-traje">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7z" />
+                                    <path d="M5 20h14" />
+                                </svg>
+                                <strong>Qualidade</strong>
+                                <span>Superior</span>
+                            </div>
+
+                            <div class="item-dif-traje">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M3 16h18v2a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-2z" />
+                                    <path d="M5 16l2.5-6.5c.4-1 1.4-1.5 2.4-1.3l3.6.8c1.2.3 2.2 1.1 2.7 2.2L18 16" />
+                                </svg>
+                                <strong>Design</strong>
+                                <span>Elegante</span>
+                            </div>
+
+                            <div class="item-dif-traje">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                                    <path d="m9 12 2 2 4-4" />
+                                </svg>
+                                <strong>Conforto</strong>
+                                <span>Garantido</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
     </section>
 
     <!-- =================================================================
