@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <!-- Essa linha faz o site se adaptar perfeitamente à tela de celulares e tablets -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estilo Nobre | Aluguel de Ternos, Vestidos e Moda Evangélica</title>
+
+    <!-- Importando fontes elegantes do Google Fonts (Playfair Display para títulos e Plus Jakarta Sans para textos) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Importando biblioteca leve e gratuita de ícones (Lucide Icons) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Conectando o arquivo de estilo CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- =================================================================
+         1. CABEÇALHO E MENU DE NAVEGAÇÃO
+         ================================================================= -->
+    <header class="cabecalho">
+        <div class="container cabecalho-conteudo">
+            
+            <!-- LOGO DA LOJA -->
+            <!-- DICA: Salve a logo como 'logo.png' dentro da pasta 'img' -->
+            <a href="#inicio" class="logo">
+                <img src="img/logo.png" alt="Logo Estilo Nobre">
+            </a>
+
+            <!-- MENU DE LINKS -->
+            <nav class="menu-navegacao">
+                <ul>
+                    <li><a href="#inicio" class="ativo">Início</a></li>
+                    <li><a href="#sobre">Sobre Nós</a></li>
+                    <li><a href="#categorias">Aluguel</a></li>
+                    <li><a href="#categorias">Moda Evangélica</a></li>
+                    <li><a href="#contato">Contato</a></li>
+                </ul>
+            </nav>
+
+        </div>
+    </header>
+
+    <!-- =================================================================
+         2. BANNER PRINCIPAL (HERO)
+         ================================================================= -->
+    <!-- DICA DE IMAGEM: A foto de fundo deste banner é configurada lá no arquivo styles.css 
+         na classe '.hero-banner' (procure por background-image). Assim fica fácil ajustar o enquadramento! -->
+    <section id="inicio" class="hero-banner">
+        <!-- Camada escura suave por cima da foto para o texto branco sempre dar leitura -->
+        <div class="hero-overlay"></div>
+
+        <div class="container hero-conteudo">
+            <div class="hero-texto">
+                <span class="subtitulo-dourado">
+                    ELEGÂNCIA PARA MOMENTOS INESQUECÍVEIS
+                    <span class="linha-dourada"></span>
+                </span>
+
+                <h1>Seu momento especial começa aqui</h1>
+
+                <p>Ternos, vestidos de festa e moda evangélica, com elegância e variedade em um só lugar.</p>
+
+                <a href="#categorias" class="btn-dourado">
+                    Conheça Nossos Serviços
+                    <i data-lucide="chevron-right"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- BOTÃO FLUTUANTE DO WHATSAPP (DOURADO COM TELEFONE DENTRO) -->
+    <a href="https://wa.me/5514991145759?text=Olá!%20Vim%20pelo%20site%20da%20Estilo%20Nobre%20e%20gostaria%20de%20atendimento."
+       target="_blank"
+       rel="noopener noreferrer"
+       class="whatsapp-flutuante"
+       aria-label="Falar no WhatsApp">
+        <svg viewBox="0 0 32 32" width="30" height="30" fill="currentColor" aria-hidden="true">
+            <path d="M16.002 2.004C8.282 2.004 2.004 8.282 2.004 16.002c0 2.775.813 5.362 2.215 7.535L2.762 29.24l5.847-1.533a13.93 13.93 0 0 0 7.393 2.099c7.72 0 13.998-6.278 13.998-13.998S23.722 2.004 16.002 2.004zm0 25.637a11.58 11.58 0 0 1-5.908-1.616l-.424-.252-4.394 1.152 1.173-4.284-.276-.439a11.586 11.586 0 0 1-1.775-6.2c0-6.404 5.21-11.614 11.614-11.614 6.403 0 11.613 5.21 11.613 11.614 0 6.403-5.21 11.616-11.617 11.616zm6.368-8.695c-.349-.175-2.065-1.019-2.385-1.136-.32-.116-.553-.175-.786.175-.233.349-.902 1.136-1.106 1.369-.204.233-.408.262-.757.087-.349-.175-1.474-.544-2.808-1.732-1.038-.926-1.739-2.069-1.943-2.418-.204-.349-.022-.538.152-.712.157-.156.349-.408.524-.611.175-.204.233-.349.349-.582.116-.233.058-.437-.029-.611-.087-.175-.786-1.894-1.077-2.593-.284-.681-.572-.589-.786-.6-.204-.01-.437-.012-.67-.012s-.611.087-.931.437c-.32.349-1.222 1.194-1.222 2.913s1.251 3.379 1.426 3.612c.175.233 2.462 3.759 5.965 5.271.833.36 1.484.575 1.991.736.837.266 1.599.229 2.201.139.671-.1 2.065-.844 2.356-1.659.291-.815.291-1.514.204-1.659-.087-.145-.32-.233-.669-.408z"/>
+        </svg>
+    </a>
+
+    <!-- =================================================================
+         3. SEÇÃO DE CATEGORIAS (OS 3 CARDS) + DIFERENCIAIS
+         ================================================================= -->
+    <section id="categorias" class="secao-categorias">
+        <div class="container">
+            
+            <!-- GRADE COM OS 3 CARDS -->
+            <!-- TÍTULO DA SEÇÃO (IGUAL AO LAYOUT DE REFERÊNCIA) -->
+            
+            <!-- TÍTULO CENTRALIZADO NO ESTILO EDITORIAL DE LOJA DE ROUPAS -->
+            <div class="cabecalho-categoria-editorial">
+                <h2>COMPRE POR CATEGORIA</h2>
+                <p>Ternos, vestidos de festa e moda evangélica com elegância e procedência.</p>
+            </div>
+
+            <!-- GRADE DE 3 CARDS VERTICAIS NO ESTILO EDITORIAL -->
+            <div class="grade-editorial">
+
+                <!-- CATEGORIA 1: TERNOS -->
+                <a href="#contato" class="card-editorial">
+                    <!-- TROQUE A FOTO AQUI: 'img/card-ternos.jpg' -->
+                    <img src="img/card-ternos.jpg" alt="Aluguel de Ternos Estilo Nobre" class="foto-editorial">
+                    <div class="sombra-editorial"></div>
+
+                    <div class="legenda-editorial">
+                        <span class="legenda-titulo">Ternos</span>
+                        <span class="legenda-subtitulo">Aluguel sob medida para grandes ocasiões</span>
+                    </div>
+                </a>
+
+                <!-- CATEGORIA 2: VESTIDOS -->
+                <a href="#contato" class="card-editorial">
+                    <!-- TROQUE A FOTO AQUI: 'img/card-vestidos.jpg' -->
+                    <img src="img/card-vestidos.jpg" alt="Aluguel de Vestidos Estilo Nobre" class="foto-editorial">
+                    <div class="sombra-editorial"></div>
+
+                    <div class="legenda-editorial">
+                        <span class="legenda-titulo">Vestidos</span>
+                        <span class="legenda-subtitulo">Sofisticação e brilho para festas e eventos</span>
+                    </div>
+                </a>
+
+                <!-- CATEGORIA 3: MODA EVANGÉLICA -->
+                <a href="#contato" class="card-editorial">
+                    <!-- TROQUE A FOTO AQUI: 'img/card-evangelica.jpg' -->
+                    <img src="img/card-evangelica.jpg" alt="Moda Evangélica Estilo Nobre" class="foto-editorial">
+                    <div class="sombra-editorial"></div>
+
+                    <div class="legenda-editorial">
+                        <span class="legenda-titulo">Moda Evangélica</span>
+                        <span class="legenda-subtitulo">Elegância, modéstia e caimento impecável</span>
+                    </div>
+                </a>
+
+            </div>
+
+            <!-- BARRA DE DIFERENCIAIS (4 ÍCONES ABAIXO DOS CARDS) -->
+            <div class="barra-diferenciais">
+                <div class="item-diferencial">
+                    <i data-lucide="gem"></i>
+                    <p>Qualidade<br>em cada detalhe</p>
+                </div>
+
+                <div class="item-diferencial">
+                    <i data-lucide="headphones"></i>
+                    <p>Atendimento<br>personalizado</p>
+                </div>
+
+                <div class="item-diferencial">
+                    <i data-lucide="layers"></i>
+                    <p>Variedade em<br>modelos</p>
+                </div>
+
+                <div class="item-diferencial">
+                    <i data-lucide="shield-check"></i>
+                    <p>Confiança e<br>tradição</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+<!-- =================================================================
+         3.5 SEÇÃO SLIDER FULL-WIDTH: ACESSÓRIOS (IMAGEM CHEIA + TEXTO À DIREITA)
+         ================================================================= -->
+    <section id="acessorios" class="secao-slider-acessorios">
+        <div class="slider-container">
+
+            <!-- SLIDE 1: GRAVATAS -->
+            <!-- DICA DE IA: Gere uma imagem horizontal com as gravatas mais do lado ESQUERDO -->
+            <div class="slide-item ativo" style="background-image: url('img/acessorio-gravatas.jpg');">
+                <div class="slide-overlay"></div>
+
+                <div class="container slide-conteudo-wrapper">
+                    <div class="slide-texto-direita">
+                        <span class="subtitulo-dourado">
+                            <span class="linha-dourada-curta"></span>
+                            ACESSÓRIOS &amp; DETALHES
+                        </span>
+
+                        <h2>Gravatas que completam sua presença</h2>
+
+                        <p>
+                            Modelos lisos, acetinados, texturizados e estampados em várias tonalidades para harmonizar com seu terno e o estilo da cerimônia.
+                        </p>
+
+                        <a href="https://wa.me/5514991145759?text=Olá!%20Vim%20pelo%20site%20da%20Estilo%20Nobre%20e%20gostaria%20de%20ver%20os%20modelos%20de%20gravatas."
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="btn-dourado">
+                            Consultar Gravatas
+                            <i data-lucide="chevron-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 2: SAPATOS SOCIAIS -->
+            <!-- DICA DE IA: Gere uma imagem horizontal com os sapatos mais do lado ESQUERDO -->
+            <div class="slide-item" style="background-image: url('img/acessorio-sapatos.png');">
+                <div class="slide-overlay"></div>
+
+                <div class="container slide-conteudo-wrapper">
+                    <div class="slide-texto-direita">
+                        <span class="subtitulo-dourado">
+                            <span class="linha-dourada-curta"></span>
+                            CONFORTO &amp; SOFISTICAÇÃO
+                        </span>
+
+                        <h2>Sapatos Sociais para Grandes Momentos</h2>
+
+                        <p>
+                            Acabamento elegante e conforto pensado para você aproveitar casamentos, formaturas e eventos especiais sem abrir mão do estilo.
+                        </p>
+
+                        <a href="https://wa.me/5514991145759?text=Olá!%20Vim%20pelo%20site%20da%20Estilo%20Nobre%20e%20gostaria%20de%20consultar%20os%20sapatos%20sociais."
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="btn-dourado">
+                            Consultar Sapatos
+                            <i data-lucide="chevron-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 3: CINTOS E ACESSÓRIOS -->
+            <!-- DICA DE IA: Gere uma imagem horizontal com cintos/acessórios mais do lado ESQUERDO -->
+            <div class="slide-item" style="background-image: url('img/acessorio-cintos.png');">
+                <div class="slide-overlay"></div>
+
+                <div class="container slide-conteudo-wrapper">
+                    <div class="slide-texto-direita">
+                        <span class="subtitulo-dourado">
+                            <span class="linha-dourada-curta"></span>
+                            O TOQUE FINAL
+                        </span>
+
+                        <h2>Cintos e Detalhes sob Medida</h2>
+
+                        <p>
+                            Combinações harmônicas para finalizar o visual com precisão. Nossa equipe ajuda você a escolher cada detalhe na loja.
+                        </p>
+
+                        <a href="https://wa.me/5514991145759?text=Olá!%20Vim%20pelo%20site%20da%20Estilo%20Nobre%20e%20gostaria%20de%20atendimento%20sobre%20acessórios."
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="btn-dourado">
+                            Agendar Prova na Loja
+                            <i data-lucide="chevron-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SETAS LATERAIS -->
+            <button class="slider-btn prev" onclick="mudarSlide(-1)" aria-label="Slide anterior">
+                <i data-lucide="chevron-left"></i>
+            </button>
+            <button class="slider-btn next" onclick="mudarSlide(1)" aria-label="Próximo slide">
+                <i data-lucide="chevron-right"></i>
+            </button>
+
+            <!-- BOLINHAS INDICADORAS -->
+            <div class="slider-dots">
+                <span class="dot ativo" onclick="irParaSlide(0)"></span>
+                <span class="dot" onclick="irParaSlide(1)"></span>
+                <span class="dot" onclick="irParaSlide(2)"></span>
+            </div>
+
+        </div>
+    </section>
+
+<!-- =================================================================
+         3.6 VITRINE DE ACESSÓRIOS SEM FUNDO (GRAVATAS E SAPATOS)
+         ================================================================= -->
+    <section id="acessorios-destaque" class="secao-produto-flutuante">
+        <div class="container">
+
+            <!-- BLOCO 1: GRAVATAS -->
+            <div class="bloco-acessorio-item">
+                <div class="cabecalho-produto-flutuante">
+                    <span class="subtitulo-centro">ACESSÓRIOS &amp; ALFAIATARIA</span>
+                    <h2>Gravatas que elevam qualquer traje</h2>
+                    <p>
+                        Uma seleção exclusiva em seda e tecidos nobres — do azul-marinho clássico ao vinho profundo — para harmonizar perfeitamente com o seu terno.
+                    </p>
+                </div>
+
+                <div class="palco-produto-png">
+                    <img src="img/gravatas.png" alt="Coleção de Gravatas Estilo Nobre">
+                </div>
+
+                <div class="acao-produto-flutuante">
+                    <a href="https://wa.me/5514991145759?text=Olá!%20Gostaria%20de%20conhecer%20as%20opções%20de%20gravatas%20da%20Estilo%20Nobre."
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="btn-dourado">
+                        Consultar Modelos no WhatsApp
+                        <i data-lucide="chevron-right"></i>
+                    </a>
+                </div>
+            </div>
+
+           <!-- BLOCO: CAMISAS SOCIAIS -->
+            <div class="bloco-acessorio-item">
+                <div class="cabecalho-produto-flutuante">
+                    <span class="subtitulo-centro">ACESSÓRIOS &amp; ALFAIATARIA</span>
+                    <h2>Camisas sociais com caimento impecável</h2>
+                    <p>
+                        Cortes alinhados e tecidos leves e respiráveis — do branco clássico ao azul, vinho e marinho — para compor o visual com elegância e conforto.
+                    </p>
+                </div>
+
+                <div class="palco-produto-png">
+                    <img src="img/camisas.png" alt="Coleção de Camisas Sociais Estilo Nobre">
+                </div>
+
+                <div class="acao-produto-flutuante">
+                    <a href="https://wa.me/5514991145759?text=Olá!%20Gostaria%20de%20conhecer%20as%20opções%20de%20camisas%20sociais%20da%20Estilo%20Nobre."
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="btn-dourado">
+                        Consultar Modelos no WhatsApp
+                        <i data-lucide="chevron-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- BLOCO: BOLSAS FEMININAS -->
+            <div class="bloco-acessorio-item">
+                <div class="cabecalho-produto-flutuante">
+                    <span class="subtitulo-centro">ACESSÓRIOS &amp; ELEGÂNCIA</span>
+                    <h2>Bolsas que completam o visual</h2>
+                    <p>
+                        Modelos estruturados e tons versáteis — do preto clássico ao champagne e vinho — pensados para acompanhar cerimônias, cultos e eventos especiais.
+                    </p>
+                </div>
+
+                <div class="palco-produto-png">
+                    <img src="img/bolsas.png" alt="Coleção de Bolsas Femininas Estilo Nobre">
+                </div>
+
+                <div class="acao-produto-flutuante">
+                    <a href="https://wa.me/5514991145759?text=Olá!%20Gostaria%20de%20conhecer%20as%20opções%20de%20bolsas%20femininas%20da%20Estilo%20Nobre."
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="btn-dourado">
+                        Consultar Modelos no WhatsApp
+                        <i data-lucide="chevron-right"></i>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+<!-- =================================================================
+         3.7 TERNOS E VESTIDOS (LADO A LADO — COMPRA E ALUGUEL)
+         ================================================================= -->
+    <section id="ternos-e-vestidos" class="secao-trajes-lado">
+        <div class="container">
+
+            <!-- BLOCO TERNOS -->
+            <div class="grade-traje-lado">
+                <div class="coluna-imagem-traje">
+                    <img src="img/terno-corpo-inteiro.png" alt="Homem de corpo inteiro usando terno elegante e ajustando o relógio">
+                </div>
+
+                <div class="coluna-texto-traje">
+                    <span class="subtitulo-dourado">ALFAIATARIA MASCULINA</span>
+                    <h2>Ternos para alugar ou comprar</h2>
+                    <p>
+                        Peças com corte alinhado e bom caimento para casamentos, formaturas e eventos especiais. Disponíveis tanto para locação quanto para compra, com atendimento direto para você escolher o modelo ideal.
+                    </p>
+
+                    <div class="acao-traje-unica">
+                        <a href="https://wa.me/5514991145759?text=Olá!%20Gostaria%20de%20conhecer%20as%20opções%20de%20ternos%20para%20aluguel%20ou%20compra%20na%20Estilo%20Nobre."
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="btn-dourado">
+                            Falar no WhatsApp
+                            <i data-lucide="chevron-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BLOCO VESTIDOS -->
+            <div class="grade-traje-lado">
+                <div class="coluna-imagem-traje">
+                    <img src="img/vestido-destaque.png" alt="Vestido elegante Estilo Nobre para aluguel ou compra">
+                </div>
+
+                <div class="coluna-texto-traje">
+                    <span class="subtitulo-dourado">MODA FEMININA &amp; CERIMÔNIAS</span>
+                    <h2>Vestidos para alugar ou comprar</h2>
+                    <p>
+                        Modelagens elegantes e versáteis para festas, cerimônias e ocasiões especiais. Você pode escolher entre alugar para o seu evento ou comprar para ter no guarda-roupa.
+                    </p>
+
+                    <div class="acao-traje-unica">
+                        <a href="https://wa.me/5514991145759?text=Olá!%20Gostaria%20de%20conhecer%20as%20opções%20de%20vestidos%20para%20aluguel%20ou%20compra%20na%20Estilo%20Nobre."
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="btn-dourado">
+                            Falar no WhatsApp
+                            <i data-lucide="chevron-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- =================================================================
+         3.8 VITRINE EXTRA: MAIS MODELOS E INSPIRAÇÕES (FINAL DA PÁGINA)
+         ================================================================= -->
+    <section id="modelos" class="secao-vitrine-extra">
+        <div class="container">
+            <div class="cabecalho-categoria-editorial">
+                <h2>DESTAQUES DA COLEÇÃO</h2>
+                <p>Alguns dos estilos disponíveis em nossa loja para aluguel e venda.</p>
+            </div>
+
+            <!-- GRADE DE 4 PEÇAS COM ESPAÇO PARA VOCÊ COLOCAR NOME E INFORMAÇÃO -->
+            <div class="grade-modelos-extra">
+                
+                <!-- ITEM 1 -->
+                <div class="card-modelo-item">
+                    <div class="modelo-img-box">
+                        <img src="img/modelo-1.jpg" alt="Modelo 1">
+                        <span class="etiqueta-peca">Aluguel</span>
+                    </div>
+                    <div class="modelo-detalhes">
+                        <h4>Terno Slim Grafite</h4>
+                        <p>Corte moderno, ideal para padrinhos e eventos noturnos.</p>
+                    </div>
+                </div>
+
+                <!-- ITEM 2 -->
+                <div class="card-modelo-item">
+                    <div class="modelo-img-box">
+                        <img src="img/modelo-2.jpg" alt="Modelo 2">
+                        <span class="etiqueta-peca">Aluguel</span>
+                    </div>
+                    <div class="modelo-detalhes">
+                        <h4>Vestido Longo Esmeralda</h4>
+                        <p>Tecido fluido com detalhes bordados na cintura e mangas.</p>
+                    </div>
+                </div>
+
+                <!-- ITEM 3 -->
+                <div class="card-modelo-item">
+                    <div class="modelo-img-box">
+                        <img src="img/modelo-3.jpg" alt="Modelo 3">
+                        <span class="etiqueta-peca">Moda Evangélica</span>
+                    </div>
+                    <div class="modelo-detalhes">
+                        <h4>Vestido Midi Clássico</h4>
+                        <p>Elegância e discrição com caimento estruturado.</p>
+                    </div>
+                </div>
+
+                <!-- ITEM 4 -->
+                <div class="card-modelo-item">
+                    <div class="modelo-img-box">
+                        <img src="img/modelo-4.jpg" alt="Modelo 4">
+                        <span class="etiqueta-peca">Aluguel</span>
+                    </div>
+                    <div class="modelo-detalhes">
+                        <h4>Costume Azul Marinho</h4>
+                        <p>Versátil e sofisticado para casamentos de dia ou à noite.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =================================================================
+         4. SEÇÃO SOBRE A LOJA
+         ================================================================= -->
+    <section id="sobre" class="secao-sobre">
+        <div class="container sobre-grid">
+            
+            <!-- LADO ESQUERDO: FOTO DA LOJA COM BORDA CURVA E DETALHE DOURADO -->
+            <div class="sobre-imagem-wrapper">
+                <!-- TROQUE A FOTO AQUI: coloque a foto interna da loja em 'img/sobre-loja.jpg' -->
+                <img src="img/sobre-loja.jpg" alt="Interior da loja Estilo Nobre">
+            </div>
+
+            <!-- LADO DIREITO: TEXTO INSTITUCIONAL -->
+            <div class="sobre-texto">
+                <span class="subtitulo-escuro">
+                    <span class="linha-dourada-curta"></span>
+                    SOBRE A ESTILO NOBRE
+                </span>
+
+                <h2>Sua melhor escolha para se vestir bem</h2>
+
+                <p>
+                    Na Estilo Nobre, unimos elegância, qualidade e tradição para que você se sinta ainda mais especial em todos os momentos. Trabalhamos com aluguel de ternos e vestidos para festas e uma linha completa de moda evangélica.
+                </p>
+
+                <a href="#contato" class="btn-dourado">
+                    Conheça nossa loja
+                    <i data-lucide="chevron-right"></i>
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- =================================================================
+         5. RODAPÉ E CHAMADA PARA WHATSAPP
+         ================================================================= -->
+    <footer id="contato" class="rodape">
+        <div class="container rodape-conteudo">
+            
+            <div class="rodape-frase">
+                <h2>Vista-se com propósito.</h2>
+                <div class="rodape-subfrase">
+                    <p>Estilo Nobre, sempre com você.</p>
+                    <span class="linha-rodape"></span>
+                </div>
+            </div>
+
+            <!-- BOTÃO WHATSAPP -->
+            <!-- DICA: Troque '5514999999999' pelo número real do WhatsApp da loja (com DDD) -->
+            <a href="https://wa.me/5514999999999?text=Olá!%20Vim%20pelo%20site%20da%20Estilo%20Nobre%20e%20gostaria%20de%20mais%20informações." 
+               target="_blank" 
+               class="btn-whatsapp">
+                <i data-lucide="message-circle"></i>
+                Fale Conosco
+            </a>
+
+        </div>
+    </footer>
+
+    <!-- Script obrigatório para ativar os ícones na tela -->
+    <script>
+        lucide.createIcons();
+    </script>
+
+    <!-- Script para controlar o Slider de Acessórios -->
+    <script>
+        let slideAtual = 0;
+        const slides = document.querySelectorAll('.slide-item');
+        const dots = document.querySelectorAll('.dot');
+
+        function mostrarSlide(index) {
+            if (index >= slides.length) slideAtual = 0;
+            else if (index < 0) slideAtual = slides.length - 1;
+            else slideAtual = index;
+
+            slides.forEach(s => s.classList.remove('ativo'));
+            dots.forEach(d => d.classList.remove('ativo'));
+
+            slides[slideAtual].classList.add('ativo');
+            dots[slideAtual].classList.add('ativo');
+        }
+
+        function mudarSlide(direcao) {
+            mostrarSlide(slideAtual + direcao);
+        }
+
+        function irParaSlide(index) {
+            mostrarSlide(index);
+        }
+
+        // Passa o slide automaticamente a cada 6 segundos
+        setInterval(() => {
+            mudarSlide(1);
+        }, 6000);
+    </script>
+
+</body>
+</html>
