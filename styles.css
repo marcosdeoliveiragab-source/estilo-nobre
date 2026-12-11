@@ -751,84 +751,79 @@ body {
 }
 
 /* ==========================================================================
-   4.7 TERNOS E VESTIDOS (MESMO COMPORTAMENTO DE TAMANHO PARA HOMEM E MULHER)
+   4.7 TERNOS E VESTIDOS (MOLDURA EDITORIAL SUAVE COM BORDA 3D SUTIL)
    ========================================================================== */
-.secao-trajes-lado {
-    width: 100%;
-    padding: 0;
-    margin: 0;
-    overflow: hidden;
-}
-
-.secao-trajes-lado .container {
-    width: 100%;
-    max-width: 1380px;
-    margin: 0 auto;
-    padding: 0 40px;
-}
-
-/* Comportamento idêntico de tamanho e estrutura para os dois blocos */
 .bloco-traje-masculino,
 .bloco-traje-feminino {
     width: 100%;
     position: relative;
-    background-size: cover;
-    background-repeat: no-repeat;
-}
-
-/* Fundo do homem */
-.bloco-traje-masculino {
-    background-color: #EED8BE;
-    background-image: url('img/fundo-ternos.jpg');
-    background-position: center 65%;
-}
-
-/* Fundo da mulher */
-.bloco-traje-feminino {
-    background-color: #240710;
-    background-image: url('img/fundo-vestidos.jpg');
-    background-position: center center;
-    filter: none;
+    background-color: var(--cor-creme-fundo);
+    background-image: none;
+    border-top: 1px solid rgba(200, 164, 100, 0.25);
 }
 
 .bloco-traje-masculino .grade-traje-lado,
 .bloco-traje-feminino .grade-traje-lado {
     display: grid;
-    grid-template-columns: auto minmax(0, 500px);
+    grid-template-columns: minmax(300px, 420px) minmax(0, 540px);
     justify-content: center;
-    align-items: end;
-    gap: 32px;
-    padding: 36px 0 0;
+    align-items: center;
+    gap: 48px;
+    padding: 56px 0;
 }
 
 .bloco-traje-masculino .coluna-imagem-traje,
 .bloco-traje-feminino .coluna-imagem-traje {
     width: 100%;
     display: flex;
-    justify-content: flex-start;
-    align-items: flex-end;
-    margin-left: -24px;
+    justify-content: center;
+    align-items: center;
+    margin-left: 0;
     overflow: hidden;
+    position: relative;
+    border-radius: 180px 180px 24px 24px;
+    background: linear-gradient(180deg, #F2E9DC 0%, #E4D5C1 100%);
+    /* Borda 3D discreta: filete claro no topo, sombra interna e relevo suave */
+    border: 2px solid rgba(255, 252, 246, 0.85);
+    box-shadow:
+        inset 0 2px 5px rgba(255, 255, 255, 0.75),
+        inset 0 -4px 8px rgba(70, 56, 40, 0.12),
+        0 2px 0 rgba(168, 148, 122, 0.45),
+        0 14px 28px rgba(30, 27, 24, 0.09);
+    padding-top: 18px;
+}
+
+/* Dissolve suavemente a borda inferior para não parecer corte seco */
+.bloco-traje-masculino .coluna-imagem-traje::after,
+.bloco-traje-feminino .coluna-imagem-traje::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 54px;
+    background: linear-gradient(180deg, rgba(228, 213, 193, 0) 0%, #E4D5C1 100%);
+    pointer-events: none;
 }
 
 .bloco-traje-masculino .coluna-imagem-traje img,
 .bloco-traje-feminino .coluna-imagem-traje img {
-    width: auto;
-    max-width: 100%;
-    max-height: 620px;
+    width: 100%;
+    max-width: 390px;
+    max-height: 490px;
     height: auto;
     object-fit: contain;
-    object-position: left bottom;
+    object-position: center top;
     display: block;
-    filter: drop-shadow(0 18px 28px rgba(24, 21, 18, 0.18));
+    filter: drop-shadow(0 12px 18px rgba(24, 21, 18, 0.14));
 }
 
 .bloco-traje-masculino .coluna-texto-traje,
 .bloco-traje-feminino .coluna-texto-traje {
     text-align: left;
-    max-width: 500px;
+    max-width: 540px;
     align-self: center;
-    padding: 32px 0 48px;
+    padding: 16px 0;
 }
 
 .bloco-traje-masculino .coluna-texto-traje h2,
@@ -837,6 +832,7 @@ body {
     font-size: clamp(2.4rem, 4vw, 3.35rem);
     font-weight: 700;
     line-height: 1.1;
+    color: var(--cor-texto-escuro);
     margin-bottom: 16px;
 }
 
@@ -844,7 +840,37 @@ body {
 .bloco-traje-feminino .coluna-texto-traje p {
     font-size: 1.04rem;
     line-height: 1.68;
+    color: var(--cor-texto-suave);
     margin-bottom: 26px;
+}
+
+.bloco-traje-feminino .subtitulo-flanqueado {
+    color: #5C492E;
+}
+
+.bloco-traje-feminino .subtitulo-flanqueado::before,
+.bloco-traje-feminino .subtitulo-flanqueado::after {
+    background-color: rgba(158, 120, 50, 0.55);
+}
+
+.bloco-traje-feminino .destaque-italico-dourado {
+    color: #9A6E22;
+}
+
+.bloco-traje-feminino .item-dif-traje {
+    border-right-color: rgba(154, 110, 34, 0.35);
+}
+
+.bloco-traje-feminino .item-dif-traje svg {
+    color: #9A6E22;
+}
+
+.bloco-traje-feminino .item-dif-traje strong {
+    color: #161310;
+}
+
+.bloco-traje-feminino .item-dif-traje span {
+    color: #4A4138;
 }
 
 .acao-traje-unica {
@@ -852,104 +878,118 @@ body {
     justify-content: flex-start;
 }
 
-/* Cores do bloco masculino */
-.bloco-traje-masculino .coluna-texto-traje h2 {
-    color: #14110E;
-}
-
-.bloco-traje-masculino .coluna-texto-traje p {
-    color: var(--cor-texto-suave);
-}
-
-/* Cores do bloco feminino (fundo vinho escuro) */
-.bloco-traje-feminino .subtitulo-flanqueado {
-    color: #F3E5D8;
-}
-
-.bloco-traje-feminino .subtitulo-flanqueado::before,
-.bloco-traje-feminino .subtitulo-flanqueado::after {
-    background-color: rgba(243, 229, 216, 0.45);
-}
-
-.bloco-traje-feminino .coluna-texto-traje h2 {
-    color: #FFFFFF;
-}
-
-.bloco-traje-feminino .destaque-italico-dourado {
-    color: #E2B866;
-}
-
-.bloco-traje-feminino .coluna-texto-traje p {
-    color: #EADAD0;
-}
-
-.bloco-traje-feminino .item-dif-traje {
-    border-right-color: rgba(243, 229, 216, 0.25);
-}
-
-.bloco-traje-feminino .item-dif-traje svg {
-    color: #E2B866;
-}
-
-.bloco-traje-feminino .item-dif-traje strong {
-    color: #FFFFFF;
-}
-
-.bloco-traje-feminino .item-dif-traje span {
-    color: #DFC9BD;
-}
-
-/* Responsivo idêntico para os dois blocos no celular/tablet */
+/* ==========================================================================
+   CELULAR E TABLET: QUADRO COMPACTO EM CIMA + TEXTO PADRONIZADO EMBAIXO
+   ========================================================================== */
 @media (max-width: 900px) {
     .secao-trajes-lado .container {
         max-width: 100%;
-        padding: 0 14px;
-    }
-
-    .bloco-traje-masculino {
-        background-position: right center;
+        padding: 0 24px;
     }
 
     .bloco-traje-masculino .grade-traje-lado,
     .bloco-traje-feminino .grade-traje-lado {
-        grid-template-columns: 42% 58%;
-        justify-content: stretch;
-        align-items: end;
-        gap: 14px;
-        padding: 24px 0 0;
+        grid-template-columns: 1fr;
+        justify-items: center;
+        gap: 22px;
+        padding: 40px 0 44px;
     }
 
     .bloco-traje-masculino .coluna-imagem-traje,
     .bloco-traje-feminino .coluna-imagem-traje {
-        margin-left: -10px;
+        max-width: 300px;
+        border-radius: 150px 150px 20px 20px;
+        padding-top: 14px;
     }
 
     .bloco-traje-masculino .coluna-imagem-traje img,
     .bloco-traje-feminino .coluna-imagem-traje img {
-        max-height: 360px;
-        object-position: left bottom;
+        width: 88%;
+        max-width: 270px;
+        max-height: 350px;
     }
 
     .bloco-traje-masculino .coluna-texto-traje,
     .bloco-traje-feminino .coluna-texto-traje {
         max-width: 100%;
-        align-self: center;
-        text-align: left;
-        padding: 16px 0 24px;
+        text-align: center;
+        padding: 0;
+    }
+
+    .bloco-traje-masculino .subtitulo-flanqueado,
+    .bloco-traje-feminino .subtitulo-flanqueado {
+        font-size: 0.72rem;
+        letter-spacing: 2px;
+        gap: 10px;
+        margin-bottom: 12px;
+    }
+
+    .bloco-traje-masculino .subtitulo-flanqueado::before,
+    .bloco-traje-masculino .subtitulo-flanqueado::after,
+    .bloco-traje-feminino .subtitulo-flanqueado::before,
+    .bloco-traje-feminino .subtitulo-flanqueado::after {
+        width: 28px;
     }
 
     .bloco-traje-masculino .coluna-texto-traje h2,
     .bloco-traje-feminino .coluna-texto-traje h2 {
-        font-size: clamp(1.3rem, 4.8vw, 1.85rem);
-        line-height: 1.12;
-        margin-bottom: 8px;
+        font-size: clamp(1.95rem, 6.8vw, 2.45rem);
+        line-height: 1.15;
+        margin-bottom: 14px;
     }
 
     .bloco-traje-masculino .coluna-texto-traje p,
     .bloco-traje-feminino .coluna-texto-traje p {
-        font-size: 0.78rem;
-        line-height: 1.42;
-        margin-bottom: 14px;
+        font-size: 0.96rem;
+        line-height: 1.62;
+        margin-bottom: 24px;
+    }
+
+    .acao-traje-unica {
+        justify-content: center;
+    }
+
+    .bloco-traje-masculino .btn-dourado-metalico,
+    .bloco-traje-feminino .btn-dourado-metalico {
+        padding: 14px 26px;
+        font-size: 0.95rem;
+        gap: 10px;
+        border-radius: 10px;
+    }
+
+    .bloco-traje-masculino .btn-dourado-metalico svg,
+    .bloco-traje-feminino .btn-dourado-metalico svg {
+        width: 18px;
+        height: 18px;
+    }
+
+    .bloco-traje-masculino .diferenciais-traje,
+    .bloco-traje-feminino .diferenciais-traje {
+        margin-top: 28px;
+        padding-top: 12px;
+        gap: 8px;
+    }
+
+    .bloco-traje-masculino .item-dif-traje,
+    .bloco-traje-feminino .item-dif-traje {
+        padding: 4px 6px;
+    }
+
+    .bloco-traje-masculino .item-dif-traje svg,
+    .bloco-traje-feminino .item-dif-traje svg {
+        width: 26px;
+        height: 26px;
+        margin-bottom: 8px;
+    }
+
+    .bloco-traje-masculino .item-dif-traje strong,
+    .bloco-traje-feminino .item-dif-traje strong {
+        font-size: 0.82rem;
+    }
+
+    .bloco-traje-masculino .item-dif-traje span,
+    .bloco-traje-feminino .item-dif-traje span {
+        font-size: 0.72rem;
     }
 }
 
@@ -1334,24 +1374,7 @@ body {
     }
 }
 
-/* ==========================================================================
-   FUNDO TEXTURIZADO COM LINHAS DOURADAS (BLOCO MASCULINO)
-   ========================================================================== */
-.bloco-traje-masculino {
-    background-color: #EED8BE; /* Cor de reserva enquanto a imagem carrega */
-    background-image: url('img/fundo-ternos.jpg');
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    position: relative;
-}
 
-/* Ajuste no celular para manter a área do texto clara e legível */
-@media (max-width: 900px) {
-    .bloco-traje-masculino {
-        background-position: right center;
-    }
-}
 
 /* Reforço de contraste para os elementos espelhados no bloco feminino */
 .bloco-traje-feminino .subtitulo-flanqueado {
@@ -1456,144 +1479,143 @@ body {
 }
 
 /* ==========================================================================
-   BLOCO 3: SAPATOS MASCULINOS (FULL-WIDTH EDITORIAL)
+   BLOCO 3: SAPATOS MASCULINOS (MESMO ESTILO DA MOLDURA SUAVE NO FUNDO CLARO)
    ========================================================================== */
-.bloco-sapatos-full {
-    position: relative;
+.bloco-traje-sapatos {
     width: 100%;
-    min-height: calc(100vh - 85px);
-    background-color: #1A130E;
-    background-image: url('img/banner-sapatos.jpg');
-    background-size: cover;
-    background-position: 25% bottom; /* Prioriza a parte de baixo (sapatos) sem perder o foco à esquerda */
-    background-repeat: no-repeat;
-    display: flex;
-    align-items: center;
-    overflow: hidden;
-}
-
-/* Degradê que mantém o homem e o sapato nítidos à esquerda e dá leitura ao texto à direita */
-.sapatos-overlay {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-        90deg,
-        rgba(18, 13, 9, 0.05) 0%,
-        rgba(18, 13, 9, 0.38) 48%,
-        rgba(18, 13, 9, 0.85) 100%
-    );
-    z-index: 1;
-}
-
-/* Garante espaçamento interno adequado */
-.sapatos-conteudo {
     position: relative;
-    z-index: 2;
-    width: 100%;
-    max-width: 1380px;
-    margin: 0 auto;
-    padding: 64px 40px;
+    background-color: var(--cor-creme-fundo);
+    background-image: none;
+    border-top: 1px solid rgba(200, 164, 100, 0.25);
 }
 
-.sapatos-grade {
+.bloco-traje-sapatos .grade-traje-lado {
     display: grid;
-    grid-template-columns: 1fr minmax(0, 520px);
+    grid-template-columns: minmax(300px, 420px) minmax(0, 540px);
+    justify-content: center;
     align-items: center;
-    gap: 40px;
+    gap: 48px;
+    padding: 56px 0;
 }
 
-.bloco-sapatos-full .sapatos-texto {
-    max-width: 520px;
-    padding: 0;
+.bloco-traje-sapatos .coluna-imagem-traje {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-left: 0;
+    overflow: hidden;
+    position: relative;
+    border-radius: 180px 180px 24px 24px;
+    background: linear-gradient(180deg, #F2E9DC 0%, #E4D5C1 100%);
+    border: 2px solid rgba(255, 252, 246, 0.85);
+    box-shadow:
+        inset 0 2px 5px rgba(255, 255, 255, 0.75),
+        inset 0 -4px 8px rgba(70, 56, 40, 0.12),
+        0 2px 0 rgba(168, 148, 122, 0.45),
+        0 14px 28px rgba(30, 27, 24, 0.09);
+    padding-top: 18px;
 }
 
-/* Cores claras e douradas com alto contraste sobre o fundo escuro */
-.bloco-sapatos-full .subtitulo-flanqueado {
-    color: #E8D5B5;
+.bloco-traje-sapatos .coluna-imagem-traje::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 54px;
+    background: linear-gradient(180deg, rgba(228, 213, 193, 0) 0%, #E4D5C1 100%);
+    pointer-events: none;
 }
 
-.bloco-sapatos-full .subtitulo-flanqueado::before,
-.bloco-sapatos-full .subtitulo-flanqueado::after {
-    background-color: rgba(232, 213, 181, 0.45);
+.bloco-traje-sapatos .coluna-imagem-traje img {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: 490px;
+    object-fit: cover;
+    object-position: center center;
+    transform: scale(1.12);
+    transform-origin: center center;
+    display: block;
+    filter: drop-shadow(0 12px 18px rgba(24, 21, 18, 0.14));
 }
 
-.bloco-sapatos-full .sapatos-texto h2 {
+.bloco-traje-sapatos .coluna-texto-traje {
+    text-align: left;
+    max-width: 540px;
+    align-self: center;
+    padding: 16px 0;
+}
+
+.bloco-traje-sapatos .coluna-texto-traje h2 {
     font-family: var(--fonte-titulo);
     font-size: clamp(2.4rem, 4vw, 3.35rem);
     font-weight: 700;
     line-height: 1.1;
-    color: #FFFFFF;
+    color: var(--cor-texto-escuro);
     margin-bottom: 16px;
 }
 
-.bloco-sapatos-full .destaque-italico-dourado {
-    color: #E2B866;
-}
-
-.bloco-sapatos-full .sapatos-texto p {
+.bloco-traje-sapatos .coluna-texto-traje p {
     font-size: 1.04rem;
     line-height: 1.68;
-    color: #E6DBD0;
+    color: var(--cor-texto-suave);
     margin-bottom: 26px;
 }
 
-.bloco-sapatos-full .item-dif-traje {
-    border-right-color: rgba(232, 213, 181, 0.25);
-}
-
-.bloco-sapatos-full .item-dif-traje svg {
-    color: #E2B866;
-}
-
-.bloco-sapatos-full .item-dif-traje strong {
-    color: #FFFFFF;
-}
-
-.bloco-sapatos-full .item-dif-traje span {
-    color: #D6C5B4;
-}
-
-/* Responsivo para celular e tablet */
 @media (max-width: 900px) {
-    .bloco-sapatos-full {
-        min-height: 460px;
-        background-position: 20% center;
-    }
-
-    .sapatos-overlay {
-        background: linear-gradient(
-            180deg,
-            rgba(18, 13, 9, 0.22) 0%,
-            rgba(18, 13, 9, 0.88) 65%,
-            rgba(18, 13, 9, 0.95) 100%
-        );
-    }
-
-    .sapatos-conteudo {
-        padding: 36px 14px;
-    }
-
-    .sapatos-grade {
+    .bloco-traje-sapatos .grade-traje-lado {
         grid-template-columns: 1fr;
-        gap: 16px;
+        justify-items: center;
+        gap: 22px;
+        padding: 40px 0 44px;
     }
 
-    .sapatos-espaco-modelo {
-        min-height: 160px;
+    .bloco-traje-sapatos .coluna-imagem-traje {
+        max-width: 300px;
+        border-radius: 150px 150px 20px 20px;
+        padding-top: 14px;
     }
 
-    .bloco-sapatos-full .sapatos-texto {
+    .bloco-traje-sapatos .coluna-imagem-traje img {
+        width: 100%;
+        height: 100%;
+        max-width: none;
+        max-height: 350px;
+        object-fit: cover;
+        object-position: center center;
+        transform: scale(1.15);
+        transform-origin: center center;
+    }
+
+    .bloco-traje-sapatos .coluna-texto-traje {
         max-width: 100%;
+        text-align: center;
+        padding: 0;
     }
 
-    .bloco-sapatos-full .sapatos-texto h2 {
-        font-size: clamp(1.5rem, 5.2vw, 2rem);
-        margin-bottom: 8px;
+    .bloco-traje-sapatos .subtitulo-flanqueado {
+        font-size: 0.72rem;
+        letter-spacing: 2px;
+        gap: 10px;
+        margin-bottom: 12px;
     }
 
-    .bloco-sapatos-full .sapatos-texto p {
-        font-size: 0.82rem;
-        line-height: 1.45;
+    .bloco-traje-sapatos .subtitulo-flanqueado::before,
+    .bloco-traje-sapatos .subtitulo-flanqueado::after {
+        width: 28px;
+    }
+
+    .bloco-traje-sapatos .coluna-texto-traje h2 {
+        font-size: clamp(1.95rem, 6.8vw, 2.45rem);
+        line-height: 1.15;
         margin-bottom: 14px;
+    }
+
+    .bloco-traje-sapatos .coluna-texto-traje p {
+        font-size: 0.96rem;
+        line-height: 1.62;
+        margin-bottom: 24px;
     }
 }
